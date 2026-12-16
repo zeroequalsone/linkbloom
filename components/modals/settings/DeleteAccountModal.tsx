@@ -1,5 +1,6 @@
 "use client";
 import { deleteAccount } from "@/lib/auth/auth-actions";
+import { DEMO_LOCKED_MESSAGE } from "@/lib/auth/demo";
 import { useEffect, useState, useTransition } from "react";
 import { LuX } from "react-icons/lu";
 
@@ -28,7 +29,9 @@ export default function DeleteAccountModal({
 
         if (res?.message) {
           setErrorStatus(
-            "Fehler beim Löschen des Accounts. Bitte versuche es später erneut.",
+            res.message === DEMO_LOCKED_MESSAGE
+              ? DEMO_LOCKED_MESSAGE
+              : "Fehler beim Löschen des Accounts. Bitte versuche es später erneut.",
           );
           return;
         }
