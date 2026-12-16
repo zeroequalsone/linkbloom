@@ -56,6 +56,7 @@ Das Schema liegt in [`supabase/schema.sql`](./supabase/schema.sql): Tabellen, Co
 - **Lesezugriff** wird in der Datenbank durchgesetzt, nicht nur in der UI: Profile sind nur lesbar, wenn sie öffentlich sind (oder dem eingeloggten Nutzer gehören). Fremde Links sind nur lesbar, wenn sie aktiv sind und zu einem öffentlichen Profil gehören.
 - **Profil und Statistiken** werden per Datenbank-Trigger bei der Registrierung angelegt.
 - **Server-only Prüfungen** (E-Mail oder Nutzername schon vergeben) laufen über den Service-Role-Client. Die Funktion `check_email_exists` ist für `anon` und `authenticated` gesperrt, damit niemand Konten per API durchprobieren kann.
+- **E-Mail-Bestätigung** ist bewusst deaktiviert, da die Registrierung geschlossen ist und nur ein schreibgeschütztes Demo-Konto existiert.
 
 ## Projektstruktur
 
