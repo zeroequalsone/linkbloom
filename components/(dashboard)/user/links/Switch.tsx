@@ -14,7 +14,8 @@ export default function Switch({
   const handleToggle = async () => {
     const newState = !enabled;
     setEnabled(newState);
-    await updateEnabled(linkId, newState);
+    const result = await updateEnabled(linkId, newState);
+    if (result?.message) setEnabled(!newState);
   };
 
   return (

@@ -12,7 +12,8 @@ export default function ProfileToggleSwitch({
   const handleToggle = async () => {
     const newState = !enabled;
     setEnabled(newState);
-    await toggleProfilePublic(newState);
+    const result = await toggleProfilePublic(newState);
+    if (result?.message) setEnabled(!newState);
   };
 
   return (
