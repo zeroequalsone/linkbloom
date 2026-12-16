@@ -2,11 +2,15 @@
 
 import { getCurrentUser } from "../supabase/server";
 import { ButtonStyle, Font, Theme } from "./profile-types";
+import { demoLockMessage } from "../auth/demo";
 
 export const updateTheme = async (theme: Theme) => {
   const { supabase, user } = await getCurrentUser();
 
   if (!user) throw new Error("Not authenticated");
+
+  const locked = demoLockMessage(user.id);
+  if (locked) return { message: locked };
 
   const { error } = await supabase
 
@@ -24,6 +28,9 @@ export const updateFont = async (font: Font) => {
 
   if (!user) throw new Error("Not authenticated");
 
+  const locked = demoLockMessage(user.id);
+  if (locked) return { message: locked };
+
   const { error } = await supabase
 
     .from("profiles")
@@ -40,6 +47,9 @@ export const updateButtonStyle = async (buttonStyle: ButtonStyle) => {
 
   if (!user) throw new Error("Not authenticated");
 
+  const locked = demoLockMessage(user.id);
+  if (locked) return { message: locked };
+
   const { error } = await supabase
 
     .from("profiles")
@@ -54,6 +64,9 @@ export const updateButtonStyle = async (buttonStyle: ButtonStyle) => {
 export const toggleProfilePublic = async (enabled: boolean) => {
   const { supabase, user } = await getCurrentUser();
   if (!user) throw new Error("Not authenticated");
+
+  const locked = demoLockMessage(user.id);
+  if (locked) return { message: locked };
 
   const { error } = await supabase
     .from("profiles")
