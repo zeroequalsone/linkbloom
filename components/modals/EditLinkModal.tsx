@@ -16,7 +16,7 @@ export default function EditLinkModal({
   url,
   setModalOpen,
 }: {
-  linkId: string;
+  linkId: number;
   title: string;
   url: string;
   setModalOpen: Dispatch<SetStateAction<boolean>>;

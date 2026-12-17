@@ -4,7 +4,7 @@ import { useState } from "react";
 import { HiPencilAlt } from "react-icons/hi";
 
 type EditLinkProps = {
-  linkId: string;
+  linkId: number;
   title: string;
   url: string;
 };

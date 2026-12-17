@@ -3,17 +3,9 @@ import DashboardSettingsHeader from "./DashboardSettingsHeader";
 import DashboardSettingsAccount from "./DashboardSettingsAccount";
 import { User } from "@supabase/supabase-js";
 import { useState, useTransition } from "react";
+import { Tables } from "@/lib/supabase/database.types";
 
-type Profile = {
-  user_id: string;
-  username: string;
-  theme: string;
-  font: string;
-  button_style: string;
-  display_name: string;
-  public: boolean;
-  description: string;
-};
+type Profile = Tables<"profiles">;
 
 export default function DashboardSettingsForm({
   user,

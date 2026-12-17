@@ -5,7 +5,7 @@ import { FaRegTrashAlt } from "react-icons/fa";
 
 type DeleteLinkProps = {
   title: string;
-  linkId: string;
+  linkId: number;
 };
 
 export default function DeleteLink({ linkId, title }: DeleteLinkProps) {
