@@ -7,8 +7,12 @@
   <img src="https://img.shields.io/badge/React-20232A?&logo=react&logoColor=white" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?&logo=vitest&logoColor=white" alt="Vitest" />
   <img src="https://img.shields.io/badge/Supabase-3ECF8E?&logo=supabase&logoColor=white" alt="Supabase" />
   <img src="https://img.shields.io/badge/Vercel-000000?&logo=vercel&logoColor=white" alt="Vercel" />
+  <a href="https://github.com/zeroequalsone/linkbloom/actions/workflows/ci.yml">
+    <img src="https://github.com/zeroequalsone/linkbloom/actions/workflows/ci.yml/badge.svg" alt="CI" />
+  </a>
 </p>
 
 ## Live Demo
@@ -22,7 +26,7 @@ Zum Ausprobieren des Dashboards gibt es ein geteiltes Demo-Konto:
 - **E-Mail:** `demo@link.bloom`
 - **Passwort:** `Linkbloom1234!`
 
-Das Konto ist schreibgeschützt: Links, Design, Sichtbarkeit, Nutzername, E-Mail, Passwort und das Löschen des Kontos sind gesperrt. Zum Ausprobieren aller Funktionen kannst du dir ein eigenes Konto anlegen.
+Das Konto ist schreibgeschützt: Links, Design, Sichtbarkeit, Nutzername, E-Mail, Passwort und das Löschen des Kontos sind gesperrt. Zum Ausprobieren aller Funktionen lässt sich das Projekt lokal mit einem eigenen Supabase-Projekt starten.
 
 ## Screenshots
 
@@ -39,7 +43,7 @@ Ich habe Linkbloom gebaut, um über reine Frontend-Arbeit hinauszugehen und echt
 
 ## Highlights
 
-- **Authentifizierung**: Registrieren, Einloggen, Ausloggen über Supabase Auth (Client- und Server-seitig). Nutzername, E-Mail und Passwort sind im Einstellungs-Dashboard änderbar. Beim Löschen des Kontos werden Profil, Links und Statistiken entfernt.
+- **Authentifizierung**: Registrieren (derzeit deaktiviert), Einloggen, Ausloggen über Supabase Auth (Client- und Server-seitig). Nutzername, E-Mail und Passwort sind im Einstellungs-Dashboard änderbar. Beim Löschen des Kontos werden Profil, Links und Statistiken entfernt.
 - **Link-Verwaltung**: Links erstellen, bearbeiten, löschen und per Toggle aktivieren oder deaktivieren. Der zuletzt erstellte Link steht oben, manuelles Umsortieren gibt es noch nicht.
 - **Öffentliches Profil** (`/<username>`): Für jeden sichtbar, auch ohne Login. Es zeigt maximal 5 aktive Links (die Begrenzung gilt nur in der Anzeige, nicht beim Erstellen).
 - **Sichtbarkeit**: Das Profil lässt sich im Dashboard öffentlich oder nicht öffentlich schalten, unabhängig davon, welche Links aktiv sind. Nicht öffentliche Profile werden nicht gefunden (404).
@@ -47,6 +51,7 @@ Ich habe Linkbloom gebaut, um über reine Frontend-Arbeit hinauszugehen und echt
 - **Bearbeiten-Button**: Nur der eingeloggte Besitzer sieht auf seinem eigenen Profil einen Button zurück ins Dashboard.
 - **Fehlerseiten**: Eigene 404-Seite und Error-Boundary im Stil der App.
 - **Analytics** _(in Arbeit)_: Die Berechnungslogik für Aufrufe und Klickrate ist implementiert, das Klick-Tracking selbst noch nicht. Geplant ist eine Deduplizierung pro Besucher über Browser-Speicher statt IP-Tracking, um Datenschutz-Abwägungen der IP-Speicherung zu vermeiden. Die Zahlen auf der Login- und Registrierungsseite sind Platzhalter.
+- **Qualitätssicherung**: Unit-Tests mit Vitest für die Link-Validierung und die Demo-Konto-Sperre (inklusive Fail-closed-Verhalten) und eine CI mit GitHub Actions (Lint, Tests, Build bei jedem Pull Request). Lighthouse (Mobile, Dez. 2026): Performance 100, Accessibility 92, Best Practices 96, SEO 100.
 
 ## Sicherheit und Datenbank
 
@@ -72,6 +77,8 @@ Das Schema liegt in [`supabase/schema.sql`](./supabase/schema.sql): Tabellen, Co
 - **Backend**: Supabase (Auth und Postgres mit Row Level Security)
 - **Styling**: Tailwind CSS
 - **UI**: react-icons, SVGR
+- **Tests**: Vitest
+- **CI**: GitHub Actions
 - **Deployment**: Vercel (automatisches Deployment vom `main`-Branch, Preview-Builds pro Branch)
 
 ## Roadmap
@@ -79,14 +86,13 @@ Das Schema liegt in [`supabase/schema.sql`](./supabase/schema.sql): Tabellen, Co
 - [ ] Klick-Tracking für Analytics
 - [ ] Links per Drag & Drop umsortieren
 - [ ] Live-Vorschau des Designs im Dashboard
-- [ ] Tests und CI (Lint, Build) mit GitHub Actions
 - [ ] Accessibility-Verbesserungen (Toggles und Modal-Buttons per Tastatur bedienbar)
 
 ## Lokal starten
 
 ### Voraussetzungen
 
-- Node.js und npm
+- Node.js 24 und npm
 - Ein eigenes Supabase-Projekt
 
 ### Setup
@@ -94,7 +100,7 @@ Das Schema liegt in [`supabase/schema.sql`](./supabase/schema.sql): Tabellen, Co
 ```bash
 git clone https://github.com/zeroequalsone/linkbloom.git
 cd linkbloom
-npm install
+npm ci
 ```
 
 1. Im Supabase-Projekt den Inhalt von `supabase/schema.sql` im SQL Editor ausführen.
@@ -110,6 +116,7 @@ Dann im Browser öffnen: `http://localhost:3000`
 
 ```bash
 npm run lint       # ESLint
+npm test           # Tests einmal ausführen (Vitest)
 npm run build      # Produktions-Build
 ```
 
@@ -118,6 +125,7 @@ npm run build      # Produktions-Build
 - Conventional Commits
 - Ein Zweck pro Branch, gemerged via Squash and Merge
 - Supabase-GitHub-Integration und Vercel-Preview-Builds prüfen jeden Branch vor dem Merge
+- GitHub Actions führt Lint, Tests und Build bei jedem Pull Request aus
 
 ## Herausforderungen und was ich gelernt habe
 
