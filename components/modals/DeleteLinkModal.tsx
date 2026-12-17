@@ -14,7 +14,7 @@ export default function DeleteLinkModal({
   title,
   setModalOpen,
 }: {
-  linkId: string;
+  linkId: number;
   title: string;
   setModalOpen: Dispatch<SetStateAction<boolean>>;
 }) {

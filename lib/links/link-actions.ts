@@ -24,7 +24,7 @@ export const createLink = async (title: string, url: string) => {
   if (error) return error;
 };
 
-export const editLink = async (linkId: string, title: string, url: string) => {
+export const editLink = async (linkId: number, title: string, url: string) => {
   const { supabase, user } = await getCurrentUser();
   if (!user) throw new Error("Not authenticated");
 
@@ -43,7 +43,7 @@ export const editLink = async (linkId: string, title: string, url: string) => {
   if (error) return error;
 };
 
-export const deleteLink = async (linkId: string) => {
+export const deleteLink = async (linkId: number) => {
   const { supabase, user } = await getCurrentUser();
   if (!user) throw new Error("Not authenticated");
 
@@ -59,7 +59,7 @@ export const deleteLink = async (linkId: string) => {
   if (error) return error;
 };
 
-export const updateEnabled = async (linkId: string, enabled: boolean) => {
+export const updateEnabled = async (linkId: number, enabled: boolean) => {
   const { supabase, user } = await getCurrentUser();
   if (!user) throw new Error("Not authenticated");
 

@@ -7,7 +7,7 @@ export default function Switch({
   linkId,
 }: {
   enabled: boolean;
-  linkId: string;
+  linkId: number;
 }) {
   const [enabled, setEnabled] = useState(initialEnabled);
 
