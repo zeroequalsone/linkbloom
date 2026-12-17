@@ -47,7 +47,7 @@ export type Database = {
           button_style: string
           created_at: string
           description: string | null
-          display_name: string | null
+          display_name: string
           font: string
           id: number
           public: boolean
@@ -60,7 +60,7 @@ export type Database = {
           button_style?: string
           created_at?: string
           description?: string | null
-          display_name?: string | null
+          display_name: string
           font?: string
           id?: number
           public?: boolean
@@ -72,7 +72,7 @@ export type Database = {
           button_style?: string
           created_at?: string
           description?: string | null
-          display_name?: string | null
+          display_name?: string
           font?: string
           id?: number
           public?: boolean
