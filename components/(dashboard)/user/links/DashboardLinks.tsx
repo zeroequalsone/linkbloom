@@ -1,24 +1,20 @@
+import { redirect } from "next/navigation";
 import CreateLink from "./CreateLink";
 import DeleteLink from "./DeleteLink";
 import EditLink from "./EditLink";
 import Switch from "./Switch";
 import { getCurrentUser } from "@/lib/supabase/server";
 
-type Link = {
-  id: string;
-  title: string;
-  url: string;
-  enabled: boolean;
-};
-
 export default async function DashboardLinks() {
   const { user, supabase } = await getCurrentUser();
 
-  const { data }: { data: Link[] | null } = await supabase
+  if (!user) redirect("/login");
+
+  const { data } = await supabase
     .from("links")
     .select("*")
     .order("id", { ascending: false })
-    .eq("user_id", user?.id);
+    .eq("user_id", user.id);
 
   return (
     <div>

@@ -1,4 +1,5 @@
 import { getCurrentUser } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
 
 // const stats = [
 //   {
@@ -19,16 +20,8 @@ import { getCurrentUser } from "@/lib/supabase/server";
 //   },
 // ];
 
-type Stat = {
-  id: string;
-  views: number;
-  views_7_days_ago: number;
-  clicks: number;
-  clicks_7_days_ago: number;
-};
-
-const EMPTY_STAT: Stat = {
-  id: "",
+const EMPTY_STAT = {
+  id: 0,
   views: 0,
   views_7_days_ago: 0,
   clicks: 0,
@@ -38,10 +31,12 @@ const EMPTY_STAT: Stat = {
 export default async function DashboardStats() {
   const { user, supabase } = await getCurrentUser();
 
-  const { data }: { data: Stat[] | null } = await supabase
+  if (!user) redirect("/login");
+
+  const { data } = await supabase
     .from("stats")
     .select("*")
-    .eq("user_id", user?.id);
+    .eq("user_id", user.id);
 
   const stat = data?.[0] ?? EMPTY_STAT;
 
