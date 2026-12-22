@@ -13,7 +13,7 @@ export default function SettingCard({
         <p className="text-sm font-medium text-cream-6">{title}</p>
         <p className="text-xs text-cream-4">{description}</p>
       </div>
-      <SettingsSwitch linkId="" enabled={false} />
+      <SettingsSwitch />
     </div>
   );
 }
